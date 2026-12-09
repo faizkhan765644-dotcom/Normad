@@ -418,6 +418,169 @@
             animation: floatParticle 5s infinite linear;
         }
 
+        /* --- NEW SECTION: SPRINT & EXPLORE (From Screenshot) --- */
+        .sprint-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 5% 6rem 5%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: flex-start;
+            animation: slideUp 0.8s ease forwards;
+            opacity: 0;
+            animation-delay: 1s;
+        }
+
+        .sprint-pill {
+            background: #1e293b; /* Dark slate for contrast */
+            color: var(--text-muted);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            width: 100%;
+            margin-bottom: -1rem;
+        }
+
+        .sprint-card {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sprint-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .sprint-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .sprint-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-main);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .sprint-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .sprint-btn svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .sprint-btn:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* Right side visual (Threads formula card) */
+        .sprint-visual {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            min-width: 300px;
+        }
+
+        .threads-mini-card {
+            background: linear-gradient(135deg, #1e1b4b, #0f172a);
+            border: 1px solid rgba(139, 92, 246, 0.3); /* Purple tint from screenshot */
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Inner glow for the mini card */
+        .threads-mini-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .tf-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            flex-shrink: 0;
+        }
+
+        .tf-text h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .tf-text p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Bottom meta list */
+        .hero-meta {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            width: 100%;
+        }
+
+        .hero-meta li::before {
+            content: '•';
+            color: var(--primary-blue);
+            margin-right: 8px;
+            font-size: 1.2rem;
+            vertical-align: middle;
+        }
+
         /* --- KEYFRAMES --- */
         @keyframes slideUp {
             from { opacity: 0; transform: translateY(30px); }
@@ -474,14 +637,31 @@
             
             .card-main { left: 10%; top: 0%; }
             .card-analytics { right: 10%; bottom: 0%; }
+
+            /* New section responsive */
+            .sprint-section {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .sprint-visual {
+                justify-content: center;
+            }
+            .hero-meta {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
         }
 
         @media (max-width: 768px) {
             nav ul { display: none; }
             h1 { font-size: 2.8rem; }
-            .hero-visuals { display: none; } /* Hide complex visuals on small screens to keep it clean */
+            .hero-visuals { display: none; } 
             .price-section { width: 100%; }
             .price-section .cta-btn { width: 100%; text-align: center; }
+            .sprint-card { padding: 1.5rem; }
+            .threads-mini-card { flex-direction: column; text-align: center; }
         }
     </style>
 </head>
@@ -584,6 +764,36 @@
             </div>
         </div>
 
+    </section>
+
+    <!-- NEW SECTION: SPRINT & EXPLORE (Exactly as Screenshot) -->
+    <section class="sprint-section">
+        <div class="sprint-pill">Sprint Pass</div>
+        
+        <div class="sprint-card">
+            <h3>Start with a 7-day sprint</h3>
+            <p>Same full system, six resources and six bonuses. A self-paced first week for what to post, who to reach, and how to introduce a product. One payment of $17.00. Purchases are final once access is granted.</p>
+            <a href="https://digitalnomadph27.gumroad.com/l/pocdrf/Blueprint" target="_blank" class="sprint-btn">
+                Start the 7-day sprint — $17.00 
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+        </div>
+
+        <div class="sprint-visual">
+            <div class="threads-mini-card">
+                <div class="tf-icon">TF</div>
+                <div class="tf-text">
+                    <h4>Digital Blueprint</h4>
+                    <p>Digital Product System</p>
+                </div>
+            </div>
+        </div>
+
+        <ul class="hero-meta">
+            <li>6 core resources</li>
+            <li>6 included bonuses</li>
+            <li>Beginner friendly</li>
+        </ul>
     </section>
 
     <!-- Script for Cursor Glow Effect on Main Card -->
