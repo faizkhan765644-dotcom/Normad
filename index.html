@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Product Blueprint - Your Income Machine</title>
+    <title>Digital Nomad PH - Digital Product Blueprint</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
     
     <style>
         /* --- CSS VARIABLES --- */
         :root {
-            --bg-dark: #070a13; /* Deep dark background */
-            --primary-blue: #3b82f6; /* Vibrant Blue */
+            --bg-dark: #070a13; 
+            --primary-blue: #3b82f6; 
             --primary-blue-hover: #2563eb;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
@@ -29,138 +29,141 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--bg-dark);
             color: var(--text-main);
             font-family: var(--font-sans);
             line-height: 1.6;
             overflow-x: hidden;
-            min-height: 100vh;
             position: relative;
         }
 
         /* Ambient Background Glow */
         body::before {
             content: '';
-            position: absolute;
+            position: fixed;
             top: 30%;
             right: 10%;
             width: 600px;
             height: 600px;
             background: var(--primary-blue);
             filter: blur(250px);
-            opacity: 0.15;
+            opacity: 0.1;
             border-radius: 50%;
             z-index: -1;
-            animation: pulseGlow 8s infinite alternate;
+            animation: pulseGlow 10s infinite alternate;
         }
 
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- ANIMATIONS --- */
         @keyframes pulseGlow {
-            0% { opacity: 0.1; transform: scale(1); }
-            100% { opacity: 0.2; transform: scale(1.1); }
+            0% { opacity: 0.05; transform: scale(1); }
+            100% { opacity: 0.15; transform: scale(1.1); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes floatCard {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes drawLine { to { stroke-dashoffset: 0; } }
+        @keyframes floatParticle {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-100px) translateX(20px); opacity: 0; }
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        /* --- HEADER / NAVIGATION --- */
+        /* --- HEADER --- */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 2rem 5%;
+            padding: 1.5rem 5%;
             max-width: 1400px;
             margin: 0 auto;
+            position: sticky;
+            top: 0;
+            background: rgba(7, 10, 19, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
             animation: fadeInDown 1s ease forwards;
         }
 
-        .logo {
-            font-size: 1.25rem;
-            font-weight: 600;
-            letter-spacing: -0.5px;
+        .logo-container {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 12px;
         }
 
-        .logo-dot {
-            width: 10px;
-            height: 10px;
-            background-color: var(--primary-blue);
+        .logo-img {
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
-            display: inline-block;
-            box-shadow: 0 0 15px var(--primary-blue);
-            animation: pulseDot 2s infinite;
+            object-fit: cover;
+            border: 1px solid var(--primary-blue);
         }
 
-        @keyframes pulseDot {
-            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
-        }
-
-        .logo i {
-            font-family: var(--font-serif);
-            font-style: italic;
-            font-weight: 400;
-            color: var(--text-muted);
+        .logo-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
 
         nav ul {
             display: flex;
-            list-style: none;
-            gap: 2.5rem;
+            gap: 2rem;
         }
 
         nav a {
             font-size: 0.9rem;
             color: var(--text-muted);
             transition: color 0.3s ease;
+            font-weight: 500;
         }
+        nav a:hover { color: var(--primary-blue); }
 
-        nav a:hover {
-            color: var(--text-main);
-        }
-
-        /* Top Button Animation */
         .cta-btn {
             background-color: var(--primary-blue);
             color: white;
             padding: 0.75rem 1.5rem;
             border-radius: 50px;
             font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            font-weight: 600;
+            transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
             position: relative;
             overflow: hidden;
-            display: inline-block;
         }
-
-        .cta-btn::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: rgba(255,255,255,0.1);
-            transform: rotate(45deg);
-            transition: all 0.5s ease;
-            opacity: 0;
-        }
-
         .cta-btn:hover {
             background-color: var(--primary-blue-hover);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.5);
-        }
-
-        .cta-btn:hover::after {
-            opacity: 1;
-            left: 100%;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
         }
 
         /* --- HERO SECTION --- */
@@ -168,44 +171,34 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 2rem 5% 4rem 5%;
+            padding: 4rem 5%;
             max-width: 1400px;
             margin: 0 auto;
-            min-height: calc(100vh - 100px);
-            gap: 3rem;
+            min-height: calc(100vh - 80px);
+            gap: 4rem;
         }
 
-        /* Staggered Entry Animations */
-        .hero-content {
-            flex: 1;
-            max-width: 650px;
-        }
+        .hero-content { flex: 1; max-width: 650px; }
 
         .badge {
             display: inline-block;
             padding: 0.4rem 1rem;
-            border: 1px solid var(--glass-border);
+            border: 1px solid rgba(59, 130, 246, 0.3);
             border-radius: 50px;
             font-size: 0.75rem;
             letter-spacing: 1px;
             text-transform: uppercase;
-            color: var(--text-muted);
+            color: var(--primary-blue);
             margin-bottom: 2rem;
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
+            background: rgba(59, 130, 246, 0.05);
             animation: slideUp 0.8s ease forwards;
             opacity: 0;
             animation-delay: 0.2s;
         }
 
-        .badge span {
-            color: var(--primary-blue);
-            margin-right: 5px;
-        }
-
         h1 {
             font-size: clamp(3rem, 5vw, 4.5rem);
-            font-weight: 600;
+            font-weight: 700;
             line-height: 1.1;
             letter-spacing: -2px;
             margin-bottom: 1.5rem;
@@ -220,58 +213,36 @@
             font-weight: 600;
             color: var(--primary-blue);
             letter-spacing: 0;
-            position: relative;
-            display: inline-block;
         }
 
         p.subhead {
             font-size: 1.1rem;
             color: var(--text-muted);
             margin-bottom: 3rem;
-            max-width: 95%;
             animation: slideUp 0.8s ease forwards;
             opacity: 0;
             animation-delay: 0.6s;
         }
 
-        .price-section {
+        .hero-actions {
             display: flex;
             align-items: center;
-            gap: 2rem;
+            gap: 1.5rem;
             animation: slideUp 0.8s ease forwards;
             opacity: 0;
             animation-delay: 0.8s;
         }
 
-        .price {
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: 700;
             display: flex;
             align-items: baseline;
-            gap: 10px;
+            gap: 8px;
         }
+        .price-tag span { font-size: 0.9rem; color: var(--text-muted); font-weight: 400; }
 
-        .price-label {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
-        }
-
-        .price-amount {
-            font-size: 2.5rem;
-            font-weight: 600;
-            color: var(--text-main);
-        }
-
-        .price-details {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            display: flex;
-            flex-direction: column;
-            border-left: 1px solid rgba(255,255,255,0.1);
-            padding-left: 1.5rem;
-        }
-
-        /* --- HERO VISUALS (Floating Animation) --- */
+        /* Hero Visuals */
         .hero-visuals {
             flex: 1;
             position: relative;
@@ -279,9 +250,6 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            animation: fadeIn 1.5s ease forwards;
-            opacity: 0;
-            animation-delay: 0.5s;
         }
 
         .ui-card {
@@ -295,373 +263,117 @@
             transition: all 0.4s ease;
         }
 
-        /* Card Floating Animations */
         .card-main {
-            width: 340px;
-            top: 15%;
-            left: 0%;
-            z-index: 2;
+            width: 340px; top: 15%; left: 0%; z-index: 2;
             animation: floatCard 6s ease-in-out infinite;
-            /* Cursor glow effect */
-            background-image: radial-gradient(
-                circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                rgba(59, 130, 246, 0.15) 0%,
-                transparent 50%
-            );
+            background-image: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(59, 130, 246, 0.15) 0%, transparent 50%);
         }
-
-        .card-main:hover {
-            border-color: rgba(59, 130, 246, 0.4);
-            transform: scale(1.02);
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 1.5rem;
-        }
-
-        .avatar {
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(135deg, var(--primary-blue), #8b5cf6);
-            border-radius: 50%;
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
-        }
-
-        .card-lines div {
-            height: 8px;
-            background: rgba(255,255,255,0.08);
-            border-radius: 4px;
-            margin-bottom: 8px;
-        }
-        .card-lines div:nth-child(1) { width: 50%; }
-        .card-lines div:nth-child(2) { width: 30%; }
-        .card-lines div:nth-child(3) { width: 90%; height: 6px; margin-top: 20px;}
-        .card-lines div:nth-child(4) { width: 75%; height: 6px; }
-
-        .tag {
-            background: rgba(59, 130, 246, 0.15);
-            color: #93c5fd;
-            font-size: 0.65rem;
-            padding: 4px 10px;
-            border-radius: 50px;
-            border: 1px solid rgba(59, 130, 246, 0.3);
-            margin-bottom: 1rem;
-            display: inline-block;
-            letter-spacing: 0.5px;
-        }
+        .card-main:hover { border-color: rgba(59, 130, 246, 0.4); }
 
         .card-analytics {
-            width: 260px;
-            bottom: 10%;
-            right: 5%;
-            z-index: 3;
+            width: 280px; bottom: 10%; right: 5%; z-index: 3;
             animation: floatCard 6s ease-in-out infinite alternate;
             animation-delay: 1s;
         }
 
-        .card-analytics h4 {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1rem;
-        }
+        .svg-line { position: absolute; top: 45%; left: 10%; width: 80%; height: 50px; overflow: visible; }
+        .svg-line path { stroke-dasharray: 200; stroke-dashoffset: 200; animation: drawLine 2.5s ease forwards; animation-delay: 1.5s; }
 
-        .graph {
-            display: flex;
-            align-items: flex-end;
-            gap: 8px;
-            height: 60px;
-            margin-top: 20px;
-        }
-
-        .bar {
-            flex: 1;
-            background: rgba(255,255,255,0.05);
-            border-radius: 4px 4px 0 0;
-            transition: height 1s ease;
-        }
-
-        .bar:nth-child(1) { height: 30%; }
-        .bar:nth-child(2) { height: 50%; }
-        .bar:nth-child(3) { height: 40%; }
-        .bar:nth-child(4) { height: 80%; background: rgba(59, 130, 246, 0.5); }
-        .bar:nth-child(5) { height: 100%; background: var(--primary-blue); box-shadow: 0 0 10px var(--primary-blue); }
-
-        /* Animated Graph Line */
-        .svg-line {
-            position: absolute;
-            top: 45%;
-            left: 10%;
-            width: 80%;
-            height: 50px;
-            overflow: visible;
-        }
-
-        .svg-line path {
-            stroke-dasharray: 200;
-            stroke-dashoffset: 200;
-            animation: drawLine 2.5s ease forwards;
-            animation-delay: 1.5s;
-        }
-
-        /* Floating Particles (Network effect like image) */
         .particle {
-            position: absolute;
-            border-radius: 50%;
-            background: var(--primary-blue);
-            box-shadow: 0 0 10px var(--primary-blue);
-            opacity: 0.6;
-            animation: floatParticle 5s infinite linear;
+            position: absolute; border-radius: 50%; background: var(--primary-blue);
+            box-shadow: 0 0 10px var(--primary-blue); opacity: 0.6; animation: floatParticle 5s infinite linear;
         }
 
-        /* --- NEW SECTION: SPRINT & EXPLORE (From Screenshot) --- */
-        .sprint-section {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 2rem 5% 6rem 5%;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-            align-items: flex-start;
-            animation: slideUp 0.8s ease forwards;
-            opacity: 0;
-            animation-delay: 1s;
+        /* --- GENERAL SECTION STYLES --- */
+        .section { padding: 6rem 5%; max-width: 1400px; margin: 0 auto; }
+        .section-header { text-align: center; max-width: 800px; margin: 0 auto 4rem auto; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 1rem; line-height: 1.2; }
+        .section-header p { color: var(--text-muted); font-size: 1.1rem; }
+        .section-header .highlight { color: var(--primary-blue); font-family: var(--font-serif); font-style: italic; }
+
+        /* --- PROBLEM / DIAGNOSIS --- */
+        .problem-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;
         }
-
-        .sprint-pill {
-            background: #1e293b; /* Dark slate for contrast */
-            color: var(--text-muted);
-            padding: 0.5rem 1.5rem;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            width: 100%;
-            margin-bottom: -1rem;
+        .problem-card {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            border-radius: 16px; padding: 2rem; transition: all 0.3s ease;
         }
+        .problem-card:hover { transform: translateY(-5px); border-color: rgba(59, 130, 246, 0.3); background: rgba(59, 130, 246, 0.03); }
+        .problem-card .number { font-size: 0.85rem; color: var(--primary-blue); font-weight: 700; margin-bottom: 1rem; display: block; }
+        .problem-card h3 { font-size: 1.2rem; margin-bottom: 1rem; }
+        .problem-card p { color: var(--text-muted); font-size: 0.95rem; }
 
-        .sprint-card {
-            background: rgba(15, 23, 42, 0.4);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 2.5rem;
-            flex: 1;
-            min-width: 300px;
-            position: relative;
-            overflow: hidden;
+        /* --- SYSTEM / FLOW --- */
+        .flow-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;
         }
-
-        .sprint-card h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            font-weight: 600;
+        .flow-card {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            border-radius: 16px; padding: 2rem; position: relative;
         }
-
-        .sprint-card p {
-            color: var(--text-muted);
-            font-size: 1rem;
-            margin-bottom: 2rem;
-            line-height: 1.6;
+        .flow-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-blue), transparent);
         }
+        .flow-tag { display: inline-block; padding: 0.3rem 0.8rem; background: rgba(59, 130, 246, 0.1); color: var(--primary-blue); border-radius: 50px; font-size: 0.75rem; font-weight: 600; margin-top: 1.5rem; }
 
-        .sprint-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: var(--text-main);
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            cursor: pointer;
+        /* --- MODULES & BONUSES --- */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .card-glass {
+            background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px;
+            padding: 2.5rem; transition: all 0.3s ease; display: flex; flex-direction: column;
         }
+        .card-glass:hover { border-color: rgba(59, 130, 246, 0.4); box-shadow: 0 10px 30px rgba(0,0,0,0.3); transform: translateY(-5px); }
+        .module-icon { width: 50px; height: 50px; background: rgba(59, 130, 246, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; color: var(--primary-blue); margin-bottom: 1.5rem; }
+        .card-glass h3 { font-size: 1.3rem; margin-bottom: 1rem; }
+        .card-glass p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; flex-grow: 1; }
+        .card-outcome { font-size: 0.85rem; font-weight: 600; color: #10b981; margin-bottom: 1rem; }
+        .card-tag { align-self: flex-start; padding: 0.3rem 0.8rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 50px; font-size: 0.75rem; color: var(--text-muted); }
 
-        .sprint-btn:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.4);
-            transform: translateY(-2px);
-        }
+        /* --- PROOF / TESTIMONIALS --- */
+        .proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .proof-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px; padding: 2rem; }
+        .proof-quote { font-size: 1.1rem; font-style: italic; margin-bottom: 1.5rem; color: #e2e8f0; }
+        .proof-author { display: flex; align-items: center; gap: 1rem; }
+        .proof-author img { width: 40px; height: 40px; border-radius: 50%; background: #1e293b; }
+        .proof-author span { font-size: 0.9rem; color: var(--text-muted); }
 
-        .sprint-btn svg {
-            width: 16px;
-            height: 16px;
-            transition: transform 0.3s ease;
-        }
+        /* --- WHO IS IT FOR --- */
+        .who-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .who-card { padding: 1.5rem; border-left: 3px solid var(--primary-blue); background: linear-gradient(90deg, rgba(59, 130, 246, 0.05) 0%, transparent 100%); }
+        .who-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .who-card p { font-size: 0.9rem; color: var(--text-muted); }
 
-        .sprint-btn:hover svg {
-            transform: translateX(4px);
-        }
+        /* --- PRICING / CTA SECTION --- */
+        .pricing-section { background: linear-gradient(180deg, transparent, rgba(59, 130, 246, 0.05)); padding: 6rem 5%; text-align: center; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+        .pricing-card { max-width: 600px; margin: 0 auto; background: var(--bg-dark); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 24px; padding: 3rem; position: relative; overflow: hidden; }
+        .pricing-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 60%); pointer-events: none; }
+        .price-large { font-size: 4rem; font-weight: 700; margin: 1rem 0; }
+        .price-large span { font-size: 1.5rem; color: var(--text-muted); font-weight: 400; }
+        .pricing-features { text-align: left; margin: 2rem 0; border-top: 1px solid var(--glass-border); padding-top: 2rem; }
+        .pricing-features li { margin-bottom: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 10px; }
+        .pricing-features li::before { content: '✓'; color: var(--primary-blue); font-weight: bold; }
 
-        /* Right side visual (Threads formula card) */
-        .sprint-visual {
-            flex: 1;
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            min-width: 300px;
-        }
+        /* --- FAQ --- */
+        .faq-item { border-bottom: 1px solid var(--glass-border); padding: 1.5rem 0; }
+        .faq-item summary { font-size: 1.1rem; font-weight: 500; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after { content: '+'; font-size: 1.5rem; color: var(--primary-blue); transition: transform 0.3s ease; }
+        .faq-item[open] summary::after { transform: rotate(45deg); }
+        .faq-content { padding-top: 1rem; color: var(--text-muted); font-size: 0.95rem; }
 
-        .threads-mini-card {
-            background: linear-gradient(135deg, #1e1b4b, #0f172a);
-            border: 1px solid rgba(139, 92, 246, 0.3); /* Purple tint from screenshot */
-            border-radius: 20px;
-            padding: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            width: 100%;
-            max-width: 450px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            position: relative;
-            overflow: hidden;
-        }
+        /* --- FOOTER --- */
+        footer { padding: 3rem 5%; text-align: center; border-top: 1px solid var(--glass-border); color: var(--text-muted); font-size: 0.9rem; }
 
-        /* Inner glow for the mini card */
-        .threads-mini-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 30% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .tf-icon {
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, #8b5cf6, #6366f1);
-            border-radius: 16px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: white;
-            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
-            flex-shrink: 0;
-        }
-
-        .tf-text h4 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-        }
-
-        .tf-text p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        /* Bottom meta list */
-        .hero-meta {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-            margin-top: 2rem;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            width: 100%;
-        }
-
-        .hero-meta li::before {
-            content: '•';
-            color: var(--primary-blue);
-            margin-right: 8px;
-            font-size: 1.2rem;
-            vertical-align: middle;
-        }
-
-        /* --- KEYFRAMES --- */
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes floatCard {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-            100% { transform: translateY(0px); }
-        }
-
-        @keyframes drawLine {
-            to { stroke-dashoffset: 0; }
-        }
-
-        @keyframes floatParticle {
-            0% { transform: translateY(0) translateX(0); opacity: 0; }
-            20% { opacity: 0.8; }
-            80% { opacity: 0.8; }
-            100% { transform: translateY(-100px) translateX(20px); opacity: 0; }
-        }
-
-        /* --- RESPONSIVE DESIGN --- */
-        @media (max-width: 1024px) {
-            .hero {
-                flex-direction: column;
-                text-align: center;
-                padding-top: 2rem;
-                gap: 4rem;
-            }
-
-            .hero-content {
-                max-width: 100%;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-            }
-
-            p.subhead { text-align: center; }
-            .price-section { flex-direction: column; gap: 1.5rem; }
-            .price-details { border-left: none; border-top: 1px solid rgba(255,255,255,0.1); padding-left: 0; padding-top: 1rem; align-items: center; }
-            .hero-visuals { width: 100%; margin-top: 0; }
-            
-            .card-main { left: 10%; top: 0%; }
-            .card-analytics { right: 10%; bottom: 0%; }
-
-            /* New section responsive */
-            .sprint-section {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-            }
-            .sprint-visual {
-                justify-content: center;
-            }
-            .hero-meta {
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 1rem;
-            }
-        }
-
-        @media (max-width: 768px) {
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 2rem; }
+            .hero-content { max-width: 100%; display: flex; flex-direction: column; align-items: center; }
+            .hero-actions { flex-direction: column; }
+            .hero-visuals { display: none; }
             nav ul { display: none; }
-            h1 { font-size: 2.8rem; }
-            .hero-visuals { display: none; } 
-            .price-section { width: 100%; }
-            .price-section .cta-btn { width: 100%; text-align: center; }
-            .sprint-card { padding: 1.5rem; }
-            .threads-mini-card { flex-direction: column; text-align: center; }
+            .section-header h2 { font-size: 2rem; }
         }
     </style>
 </head>
@@ -669,16 +381,18 @@
 
     <!-- HEADER -->
     <header>
-        <div class="logo">
-            <span class="logo-dot"></span>
-            Digital <i>Blueprint</i>
+        <div class="logo-container">
+            <!-- Using a placeholder for your logo since I can't load external local files directly in this code block -->
+            <img src="https://ui-avatars.com/api/?name=DN&background=0D8ABC&color=fff&rounded=true&bold=true" alt="Digital Nomad PH Logo" class="logo-img">
+            <span class="logo-text">Digital Nomad PH</span>
         </div>
         <nav>
             <ul>
-                <li><a href="#">The System</a></li>
-                <li><a href="#">What's Inside</a></li>
-                <li><a href="#">Bonuses</a></li>
-                <li><a href="#">FAQ</a></li>
+                <li><a href="#system">The System</a></li>
+                <li><a href="#modules">What's Inside</a></li>
+                <li><a href="#bonuses">Bonuses</a></li>
+                <li><a href="#proof">Proof</a></li>
+                <li><a href="#faq">FAQ</a></li>
             </ul>
         </nav>
         <a href="https://digitalnomadph27.gumroad.com/l/pocdrf/Blueprint" target="_blank" class="cta-btn">Get Instant Access — $17</a>
@@ -686,120 +400,406 @@
 
     <!-- HERO SECTION -->
     <section class="hero">
-        
-        <!-- Left Side: Text Content -->
         <div class="hero-content">
-            <div class="badge">
-                <span>✦</span> The Ultimate Digital Product Blueprint
-            </div>
+            <div class="badge">✦ The Complete Digital Product System</div>
+            <h1>Transform Your Knowledge Into an <span class="highlight">Income Machine.</span></h1>
+            <p class="subhead">Digital Product Blueprint is a step-by-step system of 6 core resources and 6 bonuses. Learn what to post, how to reach more of the right people, and how to introduce your own digital products to an audience that trusts you.</p>
             
-            <h1>
-                Transform Your <br>
-                Knowledge Into a <br>
-                <span class="highlight">Digital Goldmine.</span>
-            </h1>
-            
-            <p class="subhead">
-                Stop scrolling and start selling. The Digital Product Blueprint is a step-by-step system designed for beginners. Learn exactly how to create, position, and launch your own digital products to an audience that is ready to buy.
-            </p>
-            
-            <div class="price-section">
-                <a href="https://digitalnomadph27.gumroad.com/l/pocdrf/Blueprint" target="_blank" class="cta-btn" style="padding: 1.1rem 2.5rem; font-size: 1.1rem;">Get The Blueprint — $17</a>
-                
-                <div class="price">
-                    <span class="price-label">Just</span>
-                    <span class="price-amount">$17</span>
-                </div>
-                <div class="price-details">
-                    <span>One-time payment</span>
-                    <span>Instant digital access</span>
-                </div>
+            <div class="hero-actions">
+                <a href="https://digitalnomadph27.gumroad.com/l/pocdrf/Blueprint" target="_blank" class="cta-btn" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Get The Blueprint</a>
+                <div class="price-tag">$17 <span>one-time</span></div>
             </div>
         </div>
 
-        <!-- Right Side: Visual Elements (With Animations) -->
         <div class="hero-visuals">
-            
-            <!-- Ambient Floating Particles -->
             <div class="particle" style="width: 6px; height: 6px; top: 70%; left: 20%; animation-delay: 0s;"></div>
             <div class="particle" style="width: 4px; height: 4px; top: 80%; left: 60%; animation-delay: 1.5s;"></div>
             <div class="particle" style="width: 8px; height: 8px; top: 60%; left: 80%; animation-delay: 3s;"></div>
-            <div class="particle" style="width: 5px; height: 5px; top: 90%; left: 40%; animation-delay: 2s;"></div>
-            <div class="particle" style="width: 7px; height: 7px; top: 75%; left: 90%; animation-delay: 4s;"></div>
 
-            <!-- Floating Card 1 (Main) -->
             <div class="ui-card card-main" id="tiltCard">
-                <div class="card-header">
-                    <div class="avatar"></div>
-                    <div class="card-lines" style="flex: 1;">
-                        <div></div>
-                        <div></div>
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem;">
+                    <div style="width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary-blue), #8b5cf6); border-radius: 50%;"></div>
+                    <div style="flex: 1;">
+                        <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; margin-bottom: 6px; width: 60%;"></div>
+                        <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; width: 40%;"></div>
                     </div>
                 </div>
-                <span class="tag">DIGITAL PRODUCT</span>
-                <div class="card-lines">
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                </div>
+                <div style="background: rgba(59, 130, 246, 0.15); color: #93c5fd; font-size: 0.65rem; padding: 4px 10px; border-radius: 50px; border: 1px solid rgba(59, 130, 246, 0.3); display: inline-block; margin-bottom: 1rem;">DIGITAL PRODUCT</div>
+                <div style="height: 6px; background: rgba(255,255,255,0.1); border-radius: 4px; margin-bottom: 8px; width: 90%;"></div>
+                <div style="height: 6px; background: rgba(255,255,255,0.1); border-radius: 4px; width: 75%;"></div>
             </div>
 
-            <!-- Floating Card 2 (Analytics) -->
             <div class="ui-card card-analytics">
-                <h4>REVENUE GROWTH</h4>
-                
-                <!-- Animated SVG Curve Line -->
+                <h4 style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 1rem;">REVENUE GROWTH</h4>
                 <svg class="svg-line" viewBox="0 0 100 30" preserveAspectRatio="none">
                     <path d="M0,28 Q20,25 40,15 T80,5 L100,2" fill="none" stroke="var(--primary-blue)" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-
-                <div class="graph">
-                    <div class="bar"></div>
-                    <div class="bar"></div>
-                    <div class="bar"></div>
-                    <div class="bar"></div>
-                    <div class="bar"></div>
+                <div style="display: flex; align-items: flex-end; gap: 8px; height: 60px; margin-top: 20px;">
+                    <div style="flex: 1; background: rgba(255,255,255,0.05); height: 30%; border-radius: 4px 4px 0 0;"></div>
+                    <div style="flex: 1; background: rgba(255,255,255,0.05); height: 50%; border-radius: 4px 4px 0 0;"></div>
+                    <div style="flex: 1; background: rgba(255,255,255,0.05); height: 40%; border-radius: 4px 4px 0 0;"></div>
+                    <div style="flex: 1; background: rgba(59, 130, 246, 0.5); height: 80%; border-radius: 4px 4px 0 0;"></div>
+                    <div style="flex: 1; background: var(--primary-blue); height: 100%; border-radius: 4px 4px 0 0; box-shadow: 0 0 10px var(--primary-blue);"></div>
                 </div>
             </div>
         </div>
-
     </section>
 
-    <!-- NEW SECTION: SPRINT & EXPLORE (Exactly as Screenshot) -->
-    <section class="sprint-section">
-        <div class="sprint-pill">Sprint Pass</div>
-        
-        <div class="sprint-card">
-            <h3>Start with a 7-day sprint</h3>
-            <p>Same full system, six resources and six bonuses. A self-paced first week for what to post, who to reach, and how to introduce a product. One payment of $17.00. Purchases are final once access is granted.</p>
-            <a href="https://digitalnomadph27.gumroad.com/l/pocdrf/Blueprint" target="_blank" class="sprint-btn">
-                Start the 7-day sprint — $17.00 
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
+    <!-- PROBLEM SECTION -->
+    <section class="section" id="problem">
+        <div class="section-header reveal">
+            <h2>The Honest Diagnosis</h2>
+            <p>You're Posting on Threads. But Is It Actually <span class="highlight">Taking You Anywhere?</span></p>
+            <p style="margin-top: 1rem; font-size: 1rem;">You show up. You write something. You wait. And the results feel like they belong to someone else. If any of this sounds familiar, you're not the problem — the missing system is.</p>
         </div>
 
-        <div class="sprint-visual">
-            <div class="threads-mini-card">
-                <div class="tf-icon">TF</div>
-                <div class="tf-text">
-                    <h4>Digital Blueprint</h4>
-                    <p>Digital Product System</p>
+        <div class="problem-grid">
+            <div class="problem-card reveal">
+                <span class="number">01</span>
+                <h3>Consistent posting, no real reach</h3>
+                <p>You post every day and still land in the same small pocket of people. Effort without distribution is just a diary.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="number">02</span>
+                <h3>You don't know what to publish</h3>
+                <p>Every session starts with a blank box and a guess. So posts get rushed, generic, and forgettable.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="number">03</span>
+                <h3>The wrong audience keeps finding you</h3>
+                <p>Attention from people who will never buy is not an audience — it's noise that flatters your numbers.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="number">04</span>
+                <h3>Engagement, then silence</h3>
+                <p>Likes and replies arrive. Nobody asks what you sell. The gap between attention and revenue was never built.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="number">05</span>
+                <h3>No content strategy</h3>
+                <p>You're posting ideas instead of building a body of work. Nothing compounds, so nothing grows.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="number">06</span>
+                <h3>Selling feels awkward or unclear</h3>
+                <p>You either avoid promoting anything or drop links into a void. Neither turns followers into customers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SYSTEM SECTION -->
+    <section class="section" id="system" style="background: rgba(255,255,255,0.01);">
+        <div class="section-header reveal">
+            <p style="color: var(--primary-blue); font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem;">Introducing Digital Product Blueprint</p>
+            <h2>One System. Everything You Need to <span class="highlight">Build Your Income.</span></h2>
+            <p>Four stages, in the right order. Each one feeds the next — so your effort stops scattering and starts stacking.</p>
+        </div>
+
+        <div class="flow-grid">
+            <div class="flow-card reveal">
+                <span class="number" style="color: var(--primary-blue);">01</span>
+                <h3>Create</h3>
+                <p>Learn what to post and how to communicate your ideas so they land with the people you want to reach.</p>
+                <span class="flow-tag">IDEAS → CONTENT</span>
+            </div>
+            <div class="flow-card reveal">
+                <span class="number" style="color: var(--primary-blue);">02</span>
+                <h3>Grow</h3>
+                <p>Understand content strategies designed to improve visibility, so more of the right people actually see your work.</p>
+                <span class="flow-tag">CONTENT → REACH</span>
+            </div>
+            <div class="flow-card reveal">
+                <span class="number" style="color: var(--primary-blue);">03</span>
+                <h3>Connect</h3>
+                <p>Build relationships and attract an audience that is genuinely interested in what you share — not just passing by.</p>
+                <span class="flow-tag">REACH → TRUST</span>
+            </div>
+            <div class="flow-card reveal">
+                <span class="number" style="color: var(--primary-blue);">04</span>
+                <h3>Sell</h3>
+                <p>Learn how to introduce and sell relevant digital products to an audience that already values your perspective.</p>
+                <span class="flow-tag">TRUST → REVENUE</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULES SECTION -->
+    <section class="section" id="modules">
+        <div class="section-header reveal">
+            <p style="color: var(--primary-blue); font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem;">What's Included</p>
+            <h2>Six Resources. <span class="highlight">One Connected System.</span></h2>
+            <p>Not a folder of disconnected PDFs. Each resource covers a specific part of the journey from first post to first sale.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card-glass reveal">
+                <div class="module-icon">01</div>
+                <h3>Threads Unleashed</h3>
+                <p>Understand the platform, the opportunity in front of you, and how to approach Threads strategically instead of hopefully.</p>
+                <p class="card-outcome">You get: a clear strategy to work from before you post.</p>
+                <span class="card-tag">STRATEGY & MINDSET</span>
+            </div>
+            <div class="card-glass reveal">
+                <div class="module-icon">02</div>
+                <h3>Threads 101</h3>
+                <p>The foundational knowledge beginners need to understand the platform and start using it properly from day one.</p>
+                <p class="card-outcome">You get: solid foundations, even if you are starting from zero.</p>
+                <span class="card-tag">FOUNDATIONS</span>
+            </div>
+            <div class="card-glass reveal">
+                <div class="module-icon">03</div>
+                <h3>Threads That Reach</h3>
+                <p>Content and engagement strategies designed to improve visibility, so your posts get in front of more of the right people.</p>
+                <p class="card-outcome">You get: ways to build posts that reach more of the right people.</p>
+                <span class="card-tag">REACH & ENGAGEMENT</span>
+            </div>
+            <div class="card-glass reveal">
+                <div class="module-icon">04</div>
+                <h3>Threads To Sales</h3>
+                <p>How to turn attention, engagement and audience relationships into sales of your own digital products.</p>
+                <p class="card-outcome">You get: a path from attention to selling your own products.</p>
+                <span class="card-tag">MONETIZATION</span>
+            </div>
+            <div class="card-glass reveal">
+                <div class="module-icon">05</div>
+                <h3>Threads: The Real Tea</h3>
+                <p>The unfiltered companion resource — the candid layer of the system that covers what usually gets softened or skipped in public Threads advice.</p>
+                <p class="card-outcome">You get: the candid advice that usually gets left out.</p>
+                <span class="card-tag">STRAIGHT TALK</span>
+            </div>
+            <div class="card-glass reveal">
+                <div class="module-icon">06</div>
+                <h3>Threads Content Calendar & Planner</h3>
+                <p>Organize your ideas, plan your publishing, and maintain a consistent posting strategy without scrambling each day.</p>
+                <p class="card-outcome">You get: a simple plan for publishing consistently.</p>
+                <span class="card-tag">PLANNING</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- BONUSES SECTION -->
+    <section class="section" id="bonuses" style="background: rgba(255,255,255,0.01);">
+        <div class="section-header reveal">
+            <p style="color: var(--primary-blue); font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem;">Free Bonuses</p>
+            <h2>And You Get 6 Extra Resources. <span class="highlight">Included.</span></h2>
+            <p>Everything below ships with the main system — at no extra cost, in the same $17 purchase.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card-glass reveal">
+                <div class="module-icon">🎁</div>
+                <h3>100X Threads Hook Library</h3>
+                <p>A collection of hooks to help you open posts with something people actually stop for.</p>
+                <p class="card-outcome">Use it to: start posts with a stronger first line.</p>
+                <span class="card-tag">CONTENT</span>
+            </div>
+            <div class="card-glass reveal">
+                <div class="module-icon">💡</div>
+                <h3>500X Digital Product Ideas</h3>
+                <p>500 digital product ideas to help you find something worth creating and selling.</p>
+                <p class="card-outcome">Use it to: find something worth creating and selling.</p>
+                <span class="card-tag">PRODUCTS</span>
+            </div>
+            <div class="card-glass reveal">
+                <div class="module-icon">📦</div>
+                <h3>PLR Products</h3>
+                <p>Included PLR resources you can use under the license provided with the files. Rights vary by product — always read the included license before publishing or selling.</p>
+                <p class="card-outcome">Use it to: get started with ready-made resources (check each license).</p>
+                <span class="card-tag">DONE-FOR-YOU</span>
+            </div>
+            <div class="card-glass reveal">
+                <div class="module-icon">🎨</div>
+                <h3>Canva Mastery</h3>
+                <p>Learn to use Canva to design clean, attractive digital content instead of settling for templates that look like everyone else's.</p>
+                <p class="card-outcome">Use it to: design cleaner, more attractive content.</p>
+                <span class="card-tag">DESIGN</span>
+            </div>
+            <div class="card-glass reveal">
+                <div class="module-icon">🧠</div>
+                <h3>Second Brainer</h3>
+                <p>A dedicated system for capturing your ideas and turning scattered notes into a reusable bank of content and product concepts.</p>
+                <p class="card-outcome">Use it to: keep your ideas organized and reusable.</p>
+                <span class="card-tag">ORGANIZATION</span>
+            </div>
+            <div class="card-glass reveal">
+                <div class="module-icon">📅</div>
+                <h3>Life Planner</h3>
+                <p>Organize your goals, priorities and daily activities so building this actually fits into a real life.</p>
+                <p class="card-outcome">Use it to: fit building this into your real schedule.</p>
+                <span class="card-tag">PLANNING</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROOF SECTION -->
+    <section class="section" id="proof">
+        <div class="section-header reveal">
+            <p style="color: var(--primary-blue); font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem;">Sales Proof & Testimonials</p>
+            <h2>Built on Experience. <span class="highlight">Backed by Real Proof.</span></h2>
+            <p>Personal results and student results are shown separately, exactly as they were shared. Individual outcomes vary — nothing here is a promise of what you will earn.</p>
+        </div>
+
+        <div class="proof-grid">
+            <div class="proof-card reveal">
+                <div class="proof-quote">"I just hit $15k in 20 days. Like what?? I can't even believe this is real."</div>
+                <div class="proof-author">
+                    <img src="https://ui-avatars.com/api/?name=S&background=3b82f6&color=fff" alt="Student">
+                    <span>Student · Gumroad seller</span>
+                </div>
+            </div>
+            <div class="proof-card reveal">
+                <div class="proof-quote">"My first ever sale. It helped me like crazy. Them hooks were on point man."</div>
+                <div class="proof-author">
+                    <img src="https://ui-avatars.com/api/?name=S&background=3b82f6&color=fff" alt="Student">
+                    <span>Student · first sale</span>
+                </div>
+            </div>
+            <div class="proof-card reveal">
+                <div class="proof-quote">"Kept procrastinating, then locked in — made close to $500 today."</div>
+                <div class="proof-author">
+                    <img src="https://ui-avatars.com/api/?name=S&background=3b82f6&color=fff" alt="Student">
+                    <span>Student · one week in</span>
+                </div>
+            </div>
+            <div class="proof-card reveal">
+                <div class="proof-quote">"First client just signed last night. Only 4 days — thought it would take months."</div>
+                <div class="proof-author">
+                    <img src="https://ui-avatars.com/api/?name=S&background=3b82f6&color=fff" alt="Student">
+                    <span>Student · service provider</span>
+                </div>
+            </div>
+            <div class="proof-card reveal">
+                <div class="proof-quote">"The method is truly insane. Wish i knew this earlier lmao."</div>
+                <div class="proof-author">
+                    <img src="https://ui-avatars.com/api/?name=S&background=3b82f6&color=fff" alt="Student">
+                    <span>Student · Gumroad sales</span>
+                </div>
+            </div>
+            <div class="proof-card reveal">
+                <div class="proof-quote">"Got 2 sales overnight after a week of starting. Love you man."</div>
+                <div class="proof-author">
+                    <img src="https://ui-avatars.com/api/?name=S&background=3b82f6&color=fff" alt="Student">
+                    <span>Student · Stripe sales</span>
                 </div>
             </div>
         </div>
-
-        <ul class="hero-meta">
-            <li>6 core resources</li>
-            <li>6 included bonuses</li>
-            <li>Beginner friendly</li>
-        </ul>
     </section>
 
-    <!-- Script for Cursor Glow Effect on Main Card -->
+    <!-- WHO IS IT FOR -->
+    <section class="section" id="who-is-it-for" style="background: rgba(255,255,255,0.01);">
+        <div class="section-header reveal">
+            <p style="color: var(--primary-blue); font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem;">Who It's For</p>
+            <h2>Built for People Who Want to <span class="highlight">Actually Do Something.</span></h2>
+        </div>
+
+        <div class="who-grid">
+            <div class="who-card reveal"><h3>◎ Complete beginners</h3><p>No audience, no experience. Start from the foundations and build in order.</p></div>
+            <div class="who-card reveal"><h3>◍ Faceless creators</h3><p>Build a page around ideas and value instead of showing your face on camera.</p></div>
+            <div class="who-card reveal"><h3>□ Digital product sellers</h3><p>You have something to sell and need attention that actually converts.</p></div>
+            <div class="who-card reveal"><h3>◇ Affiliate marketers</h3><p>Learn to earn attention first, then introduce offers with context.</p></div>
+            <div class="who-card reveal"><h3>◈ Personal brand builders</h3><p>Turn your perspective into a body of content people come back for.</p></div>
+            <div class="who-card reveal"><h3>▣ Small business owners</h3><p>Add an organic channel that doesn't require an ad budget to test.</p></div>
+            <div class="who-card reveal"><h3>◐ Creators ready to monetize</h3><p>You have attention and want a clear path from follower to customer.</p></div>
+            <div class="who-card reveal"><h3>! Who it isn't for</h3><p>Anyone looking for overnight results. This is education — it works when you implement consistently.</p></div>
+        </div>
+    </section>
+
+    <!-- PRICING / CTA SECTION -->
+    <section class="pricing-section" id="pricing">
+        <div class="section-header reveal">
+            <h2>Everything You Need. <span class="highlight">Just $17.</span></h2>
+            <p>One payment. No subscription. No upsell gate before you can use what you bought.</p>
+        </div>
+
+        <div class="pricing-card reveal">
+            <h3>Digital Product Blueprint</h3>
+            <div class="price-large">$17 <span>one-time</span></div>
+            <p style="color: var(--text-muted);">Full access to the complete system and every bonus below.</p>
+            
+            <ul class="pricing-features">
+                <li>Threads Unleashed</li>
+                <li>Threads 101</li>
+                <li>Threads That Reach</li>
+                <li>Threads To Sales</li>
+                <li>Threads: The Real Tea</li>
+                <li>Threads Content Calendar & Planner</li>
+                <li>+ 6 Free Bonuses Included</li>
+            </ul>
+
+            <a href="https://digitalnomadph27.gumroad.com/l/pocdrf/Blueprint" target="_blank" class="cta-btn" style="display: block; padding: 1.2rem; font-size: 1.1rem; margin-top: 1rem;">Get Instant Access — $17</a>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem;">Secure checkout. Instant digital access after purchase.</p>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section" id="faq">
+        <div class="section-header reveal">
+            <h2>Before You <span class="highlight">Decide.</span></h2>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto;">
+            <details class="faq-item reveal" open>
+                <summary>What is Digital Product Blueprint?</summary>
+                <div class="faq-content">A digital education system for growing and monetizing your knowledge. It covers platform fundamentals, content that reaches, audience building, and how to sell digital products — divided into six core resources plus six bonus resources.</div>
+            </details>
+            <details class="faq-item reveal">
+                <summary>Is it suitable for complete beginners?</summary>
+                <div class="faq-content">Yes. Threads 101 exists specifically for people starting from zero — no existing audience, no prior content experience. You begin with the foundations and build up from there.</div>
+            </details>
+            <details class="faq-item reveal">
+                <summary>What exactly is included?</summary>
+                <div class="faq-content">Six core resources: Threads Unleashed, Threads 101, Threads That Reach, Threads To Sales, Threads: The Real Tea, and the Threads Content Calendar & Planner.</div>
+            </details>
+            <details class="faq-item reveal">
+                <summary>Are all six bonuses included?</summary>
+                <div class="faq-content">Yes — all six are included in the same purchase: 100X Threads Hook Library, 500X Digital Product Ideas, PLR Products, Canva Mastery, Second Brainer, and Life Planner. No separate purchase is required.</div>
+            </details>
+            <details class="faq-item reveal">
+                <summary>How much does it cost?</summary>
+                <div class="faq-content">$17 USD. That's the full price for the complete system and all bonuses.</div>
+            </details>
+            <details class="faq-item reveal">
+                <summary>Do you offer refunds?</summary>
+                <div class="faq-content">Digital Product Blueprint is a digital product, and all purchases are final once access has been granted. We do not offer voluntary refunds, returns, or exchanges. Please make sure you review everything included before purchasing.</div>
+            </details>
+            <details class="faq-item reveal">
+                <summary>Does it guarantee followers or sales?</summary>
+                <div class="faq-content">No. This is an educational product. It does not guarantee followers, reach, virality, income or sales. Results depend on how consistently you apply the material, your niche, your offer and market conditions.</div>
+            </details>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div style="margin-bottom: 1rem;">
+            <span style="color: var(--text-main); font-weight: 600; font-size: 1.1rem;">Digital Nomad PH</span>
+        </div>
+        <p>Transform your knowledge into an income machine.</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">© 2026 Digital Nomad PH. All rights reserved.</p>
+    </footer>
+
+    <!-- SCRIPTS -->
     <script>
-        const card = document.getElementById('tiltCard');
+        // 1. Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
         
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, {
+            root: null,
+            threshold: 0.1, // Trigger when 10% of element is visible
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 2. Cursor Glow Effect on Hero Card
+        const card = document.getElementById('tiltCard');
         card.addEventListener('mousemove', e => {
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;
