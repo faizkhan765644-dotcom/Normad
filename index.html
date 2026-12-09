@@ -331,13 +331,138 @@
         .card-outcome { font-size: 0.85rem; font-weight: 600; color: #10b981; margin-bottom: 1rem; }
         .card-tag { align-self: flex-start; padding: 0.3rem 0.8rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 50px; font-size: 0.75rem; color: var(--text-muted); }
 
-        /* --- PROOF / TESTIMONIALS --- */
-        .proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
-        .proof-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px; padding: 2rem; }
-        .proof-quote { font-size: 1.1rem; font-style: italic; margin-bottom: 1.5rem; color: #e2e8f0; }
-        .proof-author { display: flex; align-items: center; gap: 1rem; }
-        .proof-author img { width: 40px; height: 40px; border-radius: 50%; background: #1e293b; }
-        .proof-author span { font-size: 0.9rem; color: var(--text-muted); }
+        /* --- PROOF & TESTIMONIALS (NEW SECTION STYLES) --- */
+        .proof-personal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+        
+        .proof-image-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .proof-image-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        
+        .proof-image-card:hover img {
+            transform: scale(1.02);
+        }
+
+        /* Slider / Carousel */
+        .carousel-container {
+            position: relative;
+            margin-top: 3rem;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 2rem;
+            scrollbar-width: none; /* Firefox */
+        }
+        
+        .carousel-track::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        .testimonial-card {
+            flex: 0 0 350px;
+            scroll-snap-align: start;
+            background: #0f1423; /* Slightly different from bg to stand out */
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .tc-image {
+            width: 100%;
+            height: 220px;
+            background: #1e293b;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .tc-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        /* The placeholder quote card style (from screenshot) */
+        .tc-placeholder {
+            width: 100%;
+            height: 220px;
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.02),
+                rgba(255, 255, 255, 0.02) 10px,
+                rgba(255, 255, 255, 0.05) 10px,
+                rgba(255, 255, 255, 0.05) 20px
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .tc-placeholder svg {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 10px;
+            fill: currentColor;
+        }
+        
+        .tc-placeholder span {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .tc-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .tc-quote {
+            font-size: 1rem;
+            color: var(--text-main);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .tc-author {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
 
         /* --- WHO IS IT FOR --- */
         .who-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
@@ -374,6 +499,10 @@
             .hero-visuals { display: none; }
             nav ul { display: none; }
             .section-header h2 { font-size: 2rem; }
+            
+            .proof-personal-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -382,9 +511,9 @@
     <!-- HEADER -->
     <header>
         <div class="logo-container">
-            <!-- Using a placeholder for your logo since I can't load external local files directly in this code block -->
+            <!-- Using a placeholder for your logo -->
             <img src="https://ui-avatars.com/api/?name=DN&background=0D8ABC&color=fff&rounded=true&bold=true" alt="Digital Nomad PH Logo" class="logo-img">
-            <span class="logo-text">Digital Nomad PH</span>
+            <span class="logo-text">Digital Nomad</span>
         </div>
         <nav>
             <ul>
@@ -631,7 +760,7 @@
         </div>
     </section>
 
-    <!-- PROOF SECTION -->
+    <!-- ============ UPDATED PROOF SECTION ============ -->
     <section class="section" id="proof">
         <div class="section-header reveal">
             <p style="color: var(--primary-blue); font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem;">Sales Proof & Testimonials</p>
@@ -639,51 +768,109 @@
             <p>Personal results and student results are shown separately, exactly as they were shared. Individual outcomes vary — nothing here is a promise of what you will earn.</p>
         </div>
 
-        <div class="proof-grid">
-            <div class="proof-card reveal">
-                <div class="proof-quote">"I just hit $15k in 20 days. Like what?? I can't even believe this is real."</div>
-                <div class="proof-author">
-                    <img src="https://ui-avatars.com/api/?name=S&background=3b82f6&color=fff" alt="Student">
-                    <span>Student · Gumroad seller</span>
-                </div>
+        <!-- Personal Results Section -->
+        <div class="proof-personal-grid reveal">
+            <div>
+                <span style="color: var(--primary-blue); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">My Personal Results</span>
+                <h3 style="font-size: 2rem; margin: 0.5rem 0 1rem 0;">$183,389 in tracked sales</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Across 8,764 sales in my own digital product business. This is the experience Digital Product Blueprint is built on — not theory, not a repackaged ebook from someone who has never sold anything.</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Dashboard screenshots below are my originals, unedited. Figures reflect all-time totals at the time of capture.</p>
             </div>
-            <div class="proof-card reveal">
-                <div class="proof-quote">"My first ever sale. It helped me like crazy. Them hooks were on point man."</div>
-                <div class="proof-author">
-                    <img src="https://ui-avatars.com/api/?name=S&background=3b82f6&color=fff" alt="Student">
-                    <span>Student · first sale</span>
-                </div>
+            
+            <!-- YOU CAN REPLACE THIS IMAGE SRC WITH YOUR ACTUAL DASHBOARD SCREENSHOT -->
+            <div class="proof-image-card">
+                <img src="https://placehold.co/800x500/1e293b/3b82f6?text=Dashboard+Screenshot+Placeholder+(Replace+Me)" alt="All-time sales dashboard showing $183,389">
             </div>
-            <div class="proof-card reveal">
-                <div class="proof-quote">"Kept procrastinating, then locked in — made close to $500 today."</div>
-                <div class="proof-author">
-                    <img src="https://ui-avatars.com/api/?name=S&background=3b82f6&color=fff" alt="Student">
-                    <span>Student · one week in</span>
+        </div>
+
+        <!-- Student Results Header -->
+        <div class="section-header reveal" style="text-align: left; margin: 4rem 0 2rem 0; max-width: 100%;">
+            <span style="color: var(--primary-blue); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Student Results & Feedback</span>
+            <h3 style="font-size: 1.8rem; margin: 0.5rem 0;">What people have shared after applying the work</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Unedited messages and dashboards shared by people who used the system. Shared with permission. Results are not typical and are not guaranteed.</p>
+        </div>
+
+        <!-- Slider / Carousel for Testimonials -->
+        <div class="carousel-container reveal">
+            <div class="carousel-track">
+                
+                <!-- Testimonial 1 (With Image) -->
+                <div class="testimonial-card">
+                    <div class="tc-image">
+                        <!-- REPLACE THIS IMAGE SRC WITH A STUDENT SCREENSHOT -->
+                        <img src="https://placehold.co/400x300/131b2e/3b82f6?text=Student+Screenshot+1" alt="Student message">
+                    </div>
+                    <div class="tc-content">
+                        <div class="tc-quote">"I just hit $15k in 20 days. Like what?? I can't even believe this is real."</div>
+                        <div class="tc-author">Student · Gumroad seller</div>
+                    </div>
                 </div>
-            </div>
-            <div class="proof-card reveal">
-                <div class="proof-quote">"First client just signed last night. Only 4 days — thought it would take months."</div>
-                <div class="proof-author">
-                    <img src="https://ui-avatars.com/api/?name=S&background=3b82f6&color=fff" alt="Student">
-                    <span>Student · service provider</span>
+
+                <!-- Testimonial 2 (Text Only / Quote Style from Screenshot) -->
+                <div class="testimonial-card">
+                    <div class="tc-placeholder">
+                        <svg viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                        <span>Student Message</span>
+                    </div>
+                    <div class="tc-content">
+                        <div class="tc-quote">"My first ever sale. It helped me like crazy. Them hooks were on point man."</div>
+                        <div class="tc-author">Student · first sale</div>
+                    </div>
                 </div>
-            </div>
-            <div class="proof-card reveal">
-                <div class="proof-quote">"The method is truly insane. Wish i knew this earlier lmao."</div>
-                <div class="proof-author">
-                    <img src="https://ui-avatars.com/api/?name=S&background=3b82f6&color=fff" alt="Student">
-                    <span>Student · Gumroad sales</span>
+
+                <!-- Testimonial 3 (Text Only / Quote Style) -->
+                <div class="testimonial-card">
+                    <div class="tc-placeholder">
+                        <svg viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                        <span>Student Message</span>
+                    </div>
+                    <div class="tc-content">
+                        <div class="tc-quote">"Kept procrastinating, then locked in — made close to $500 today."</div>
+                        <div class="tc-author">Student · one week in</div>
+                    </div>
                 </div>
-            </div>
-            <div class="proof-card reveal">
-                <div class="proof-quote">"Got 2 sales overnight after a week of starting. Love you man."</div>
-                <div class="proof-author">
-                    <img src="https://ui-avatars.com/api/?name=S&background=3b82f6&color=fff" alt="Student">
-                    <span>Student · Stripe sales</span>
+
+                <!-- Testimonial 4 (With Image) -->
+                <div class="testimonial-card">
+                    <div class="tc-image">
+                        <!-- REPLACE THIS IMAGE SRC WITH A STUDENT SCREENSHOT -->
+                        <img src="https://placehold.co/400x300/131b2e/3b82f6?text=Student+Screenshot+4" alt="Student message">
+                    </div>
+                    <div class="tc-content">
+                        <div class="tc-quote">"First client just signed last night. Only 4 days — thought it would take months."</div>
+                        <div class="tc-author">Student · service provider</div>
+                    </div>
                 </div>
+
+                <!-- Testimonial 5 (With Image) -->
+                <div class="testimonial-card">
+                    <div class="tc-image">
+                        <!-- REPLACE THIS IMAGE SRC WITH A STUDENT SCREENSHOT -->
+                        <img src="https://placehold.co/400x300/131b2e/3b82f6?text=Student+Screenshot+5" alt="Student message">
+                    </div>
+                    <div class="tc-content">
+                        <div class="tc-quote">"The method is truly insane. Wish i knew this earlier lmao."</div>
+                        <div class="tc-author">Student · Gumroad sales</div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 6 (With Image) -->
+                <div class="testimonial-card">
+                    <div class="tc-image">
+                        <!-- REPLACE THIS IMAGE SRC WITH A STUDENT SCREENSHOT -->
+                        <img src="https://placehold.co/400x300/131b2e/3b82f6?text=Student+Screenshot+6" alt="Student message">
+                    </div>
+                    <div class="tc-content">
+                        <div class="tc-quote">"Got 2 sales overnight after a week of starting. Love you man."</div>
+                        <div class="tc-author">Student · Stripe sales</div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
+    <!-- ============ END UPDATED PROOF SECTION ============ -->
+
 
     <!-- WHO IS IT FOR -->
     <section class="section" id="who-is-it-for" style="background: rgba(255,255,255,0.01);">
