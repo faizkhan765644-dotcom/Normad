@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Product Blueprint - Your Income Machine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --bg-dark: #070a13; /* Deep dark background */
+            --primary-blue: #3b82f6; /* Vibrant Blue */
+            --primary-blue-hover: #2563eb;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.06);
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        /* --- RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Ambient Background Glow */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 30%;
+            right: 10%;
+            width: 600px;
+            height: 600px;
+            background: var(--primary-blue);
+            filter: blur(250px);
+            opacity: 0.15;
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulseGlow 8s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { opacity: 0.1; transform: scale(1); }
+            100% { opacity: 0.2; transform: scale(1.1); }
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- HEADER / NAVIGATION --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            animation: fadeInDown 1s ease forwards;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 15px var(--primary-blue);
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+
+        .logo i {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        /* Top Button Animation */
+        .cta-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .cta-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255,255,255,0.1);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--primary-blue-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.5);
+        }
+
+        .cta-btn:hover::after {
+            opacity: 1;
+            left: 100%;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2rem 5% 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: calc(100vh - 100px);
+            gap: 3rem;
+        }
+
+        /* Staggered Entry Animations */
+        .hero-content {
+            flex: 1;
+            max-width: 650px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.8s ease forwards;
+            opacity: 0;
+            animation-delay: 0.2s;
+        }
+
+        .badge span {
+            color: var(--primary-blue);
+            margin-right: 5px;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+            animation: slideUp 0.8s ease forwards;
+            opacity: 0;
+            animation-delay: 0.4s;
+        }
+
+        h1 .highlight {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 600;
+            color: var(--primary-blue);
+            letter-spacing: 0;
+            position: relative;
+            display: inline-block;
+        }
+
+        p.subhead {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 95%;
+            animation: slideUp 0.8s ease forwards;
+            opacity: 0;
+            animation-delay: 0.6s;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            animation: slideUp 0.8s ease forwards;
+            opacity: 0;
+            animation-delay: 0.8s;
+        }
+
+        .price {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .price-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .price-amount {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .price-details {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid rgba(255,255,255,0.1);
+            padding-left: 1.5rem;
+        }
+
+        /* --- HERO VISUALS (Floating Animation) --- */
+        .hero-visuals {
+            flex: 1;
+            position: relative;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 1.5s ease forwards;
+            opacity: 0;
+            animation-delay: 0.5s;
+        }
+
+        .ui-card {
+            background: rgba(13, 20, 36, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: absolute;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+        }
+
+        /* Card Floating Animations */
+        .card-main {
+            width: 340px;
+            top: 15%;
+            left: 0%;
+            z-index: 2;
+            animation: floatCard 6s ease-in-out infinite;
+            /* Cursor glow effect */
+            background-image: radial-gradient(
+                circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(59, 130, 246, 0.15) 0%,
+                transparent 50%
+            );
+        }
+
+        .card-main:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: scale(1.02);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary-blue), #8b5cf6);
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+
+        .card-lines div {
+            height: 8px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        .card-lines div:nth-child(1) { width: 50%; }
+        .card-lines div:nth-child(2) { width: 30%; }
+        .card-lines div:nth-child(3) { width: 90%; height: 6px; margin-top: 20px;}
+        .card-lines div:nth-child(4) { width: 75%; height: 6px; }
+
+        .tag {
+            background: rgba(59, 130, 246, 0.15);
+            color: #93c5fd;
+            font-size: 0.65rem;
+            padding: 4px 10px;
+            border-radius: 50px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            margin-bottom: 1rem;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+
+        .card-analytics {
+            width: 260px;
+            bottom: 10%;
+            right: 5%;
+            z-index: 3;
+            animation: floatCard 6s ease-in-out infinite alternate;
+            animation-delay: 1s;
+        }
+
+        .card-analytics h4 {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .graph {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 60px;
+            margin-top: 20px;
+        }
+
+        .bar {
+            flex: 1;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px 4px 0 0;
+            transition: height 1s ease;
+        }
+
+        .bar:nth-child(1) { height: 30%; }
+        .bar:nth-child(2) { height: 50%; }
+        .bar:nth-child(3) { height: 40%; }
+        .bar:nth-child(4) { height: 80%; background: rgba(59, 130, 246, 0.5); }
+        .bar:nth-child(5) { height: 100%; background: var(--primary-blue); box-shadow: 0 0 10px var(--primary-blue); }
+
+        /* Animated Graph Line */
+        .svg-line {
+            position: absolute;
+            top: 45%;
+            left: 10%;
+            width: 80%;
+            height: 50px;
+            overflow: visible;
+        }
+
+        .svg-line path {
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            animation: drawLine 2.5s ease forwards;
+            animation-delay: 1.5s;
+        }
+
+        /* Floating Particles (Network effect like image) */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            box-shadow: 0 0 10px var(--primary-blue);
+            opacity: 0.6;
+            animation: floatParticle 5s infinite linear;
+        }
+
+        /* --- KEYFRAMES --- */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes floatCard {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes drawLine {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-100px) translateX(20px); opacity: 0; }
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 2rem;
+                gap: 4rem;
+            }
+
+            .hero-content {
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            p.subhead { text-align: center; }
+            .price-section { flex-direction: column; gap: 1.5rem; }
+            .price-details { border-left: none; border-top: 1px solid rgba(255,255,255,0.1); padding-left: 0; padding-top: 1rem; align-items: center; }
+            .hero-visuals { width: 100%; margin-top: 0; }
+            
+            .card-main { left: 10%; top: 0%; }
+            .card-analytics { right: 10%; bottom: 0%; }
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            h1 { font-size: 2.8rem; }
+            .hero-visuals { display: none; } /* Hide complex visuals on small screens to keep it clean */
+            .price-section { width: 100%; }
+            .price-section .cta-btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <span class="logo-dot"></span>
+            Digital <i>Blueprint</i>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">The System</a></li>
+                <li><a href="#">What's Inside</a></li>
+                <li><a href="#">Bonuses</a></li>
+                <li><a href="#">FAQ</a></li>
+            </ul>
+        </nav>
+        <a href="https://digitalnomadph27.gumroad.com/l/pocdrf/Blueprint" target="_blank" class="cta-btn">Get Instant Access — $17</a>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        
+        <!-- Left Side: Text Content -->
+        <div class="hero-content">
+            <div class="badge">
+                <span>✦</span> The Ultimate Digital Product Blueprint
+            </div>
+            
+            <h1>
+                Transform Your <br>
+                Knowledge Into a <br>
+                <span class="highlight">Digital Goldmine.</span>
+            </h1>
+            
+            <p class="subhead">
+                Stop scrolling and start selling. The Digital Product Blueprint is a step-by-step system designed for beginners. Learn exactly how to create, position, and launch your own digital products to an audience that is ready to buy.
+            </p>
+            
+            <div class="price-section">
+                <a href="https://digitalnomadph27.gumroad.com/l/pocdrf/Blueprint" target="_blank" class="cta-btn" style="padding: 1.1rem 2.5rem; font-size: 1.1rem;">Get The Blueprint — $17</a>
+                
+                <div class="price">
+                    <span class="price-label">Just</span>
+                    <span class="price-amount">$17</span>
+                </div>
+                <div class="price-details">
+                    <span>One-time payment</span>
+                    <span>Instant digital access</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Visual Elements (With Animations) -->
+        <div class="hero-visuals">
+            
+            <!-- Ambient Floating Particles -->
+            <div class="particle" style="width: 6px; height: 6px; top: 70%; left: 20%; animation-delay: 0s;"></div>
+            <div class="particle" style="width: 4px; height: 4px; top: 80%; left: 60%; animation-delay: 1.5s;"></div>
+            <div class="particle" style="width: 8px; height: 8px; top: 60%; left: 80%; animation-delay: 3s;"></div>
+            <div class="particle" style="width: 5px; height: 5px; top: 90%; left: 40%; animation-delay: 2s;"></div>
+            <div class="particle" style="width: 7px; height: 7px; top: 75%; left: 90%; animation-delay: 4s;"></div>
+
+            <!-- Floating Card 1 (Main) -->
+            <div class="ui-card card-main" id="tiltCard">
+                <div class="card-header">
+                    <div class="avatar"></div>
+                    <div class="card-lines" style="flex: 1;">
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+                <span class="tag">DIGITAL PRODUCT</span>
+                <div class="card-lines">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+
+            <!-- Floating Card 2 (Analytics) -->
+            <div class="ui-card card-analytics">
+                <h4>REVENUE GROWTH</h4>
+                
+                <!-- Animated SVG Curve Line -->
+                <svg class="svg-line" viewBox="0 0 100 30" preserveAspectRatio="none">
+                    <path d="M0,28 Q20,25 40,15 T80,5 L100,2" fill="none" stroke="var(--primary-blue)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+
+                <div class="graph">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Script for Cursor Glow Effect on Main Card -->
+    <script>
+        const card = document.getElementById('tiltCard');
+        
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    </script>
+
+</body>
+</html>
